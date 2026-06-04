@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>El modelo importado · Abelardo no llega solo · Insumo 3 de 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1020;--ink:#F7F5EF;--muted:rgba(247,245,239,0.52);
+  --gold:#D4A843;--gold-soft:#f0d68a;
+  --celeste:#6FB7E8;   /* Milei / León / economía */
+  --cian:#34C6C0;      /* Bukele / escudo / seguridad */
+  --tigre:#E8731F;     /* Abelardo / el Tigre */
+  --rojo:#D8492A;      /* alerta */
+  --card:rgba(14,24,44,0.86);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;line-height:1.5}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 55% 45% at 12% 8%,rgba(111,183,232,0.13) 0%,transparent 60%),
+    radial-gradient(ellipse 55% 50% at 88% 92%,rgba(52,198,192,0.10) 0%,transparent 62%),
+    radial-gradient(ellipse 50% 40% at 50% 45%,rgba(232,115,31,0.07) 0%,transparent 68%);}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.035;
+  background-image:repeating-linear-gradient(0deg,transparent 0 2px,#fff 2px 3px);}
+.app{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:1.4rem 1rem 0}
+
+/* HEADER */
+.header{display:flex;flex-direction:column;align-items:center;margin-bottom:1.3rem;animation:fadeDown .6s ease both}
+.marca{font-family:'Playfair Display',serif;font-size:11px;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;opacity:.85}
+.logo-img{height:64px;width:auto;object-fit:contain;filter:drop-shadow(0 0 16px rgba(212,168,67,.22));margin-bottom:9px}
+.wa-pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;background:rgba(37,211,102,.10);border:1px solid rgba(37,211,102,.28);padding:4px 13px;border-radius:30px}
+.wa-pill a{color:#25D366;font-weight:700;text-decoration:none}
+.wa-pill a .wa-label{color:var(--ink);font-weight:500}
+
+/* HERO */
+.hero{text-align:center;margin-bottom:1.3rem;animation:fadeDown .6s ease .08s both}
+.hero-eyebrow{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--rojo);background:rgba(216,73,42,.1);border:1px solid rgba(216,73,42,.3);padding:4px 12px;border-radius:30px;margin-bottom:14px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,6.2vw,2.7rem);font-weight:900;line-height:1.08;margin-bottom:12px;letter-spacing:-.5px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:.92rem;color:var(--celeste);line-height:1.6;max-width:540px;margin:0 auto}
+.hero-sub strong{color:var(--ink);font-weight:600}
+
+/* COUNTDOWN / METRICS */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:1.3rem 0;animation:fadeUp .7s ease .12s both}
+.metric{background:rgba(14,24,44,0.72);border:1px solid rgba(247,245,239,0.09);border-radius:11px;padding:11px 6px;text-align:center}
+.metric .num{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--gold)}
+.metric .lbl{font-size:8.5px;color:var(--muted);margin-top:3px;line-height:1.3;text-transform:uppercase;letter-spacing:.5px}
+
+/* NARRATIVE */
+.narrativa{background:rgba(111,183,232,0.06);border:1px solid rgba(111,183,232,0.18);border-radius:15px;padding:18px 20px;margin-bottom:1.6rem;animation:fadeUp .7s ease .18s both}
+.narrativa p{font-family:'Playfair Display',serif;font-size:13.5px;font-style:italic;color:#cfe2f3;line-height:1.75;text-align:center}
+.narrativa p strong{color:var(--gold);font-style:normal;font-weight:700}
+
+/* SECTION TITLES */
+.sec-head{text-align:center;margin:2.4rem 0 1.1rem}
+.sec-kicker{font-size:9.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,4.6vw,1.75rem);font-weight:900;line-height:1.15}
+.sec-title .c{font-style:italic}
+
+/* HÍBRIDO DIAGRAM */
+.hibrido{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;animation:fadeUp .6s ease both}
+.espejo{border-radius:15px;padding:16px 16px 14px;border:1px solid;position:relative;overflow:hidden}
+.espejo.milei{background:rgba(111,183,232,0.07);border-color:rgba(111,183,232,0.3)}
+.espejo.bukele{background:rgba(52,198,192,0.07);border-color:rgba(52,198,192,0.3)}
+.espejo-tag{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.espejo.milei .espejo-tag{color:var(--celeste)}
+.espejo.bukele .espejo-tag{color:var(--cian)}
+.espejo-icon{font-size:30px;line-height:1;margin-bottom:6px}
+.espejo h3{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.espejo .area{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:9px}
+.espejo ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.espejo li{font-size:11.5px;color:#dfe7ee;line-height:1.45;padding-left:15px;position:relative}
+.espejo li::before{content:'›';position:absolute;left:0;font-weight:700}
+.espejo.milei li::before{color:var(--celeste)}
+.espejo.bukele li::before{color:var(--cian)}
+.fusion{text-align:center;margin:4px 0 1.3rem;animation:fadeUp .6s ease .1s both}
+.fusion-arrow{font-size:20px;color:var(--gold);margin-bottom:6px;letter-spacing:8px}
+.fusion-box{display:inline-block;background:linear-gradient(135deg,rgba(232,115,31,0.14),rgba(212,168,67,0.10));border:1px solid rgba(232,115,31,0.4);border-radius:14px;padding:13px 22px}
+.fusion-box .ico{font-size:24px}
+.fusion-box .name{font-family:'Playfair Display',serif;font-size:16px;font-weight:900;color:var(--tigre);letter-spacing:.3px}
+.fusion-box .desc{font-size:10.5px;color:var(--muted);margin-top:2px}
+
+/* NAV PILLS (espejos) */
+.eje-nav{display:flex;gap:6px;margin-bottom:14px;justify-content:center;flex-wrap:wrap}
+.eje-pill{font-size:11px;font-weight:600;padding:7px 15px;border-radius:30px;border:1px solid rgba(247,245,239,0.18);background:rgba(14,24,44,0.5);color:var(--muted);cursor:pointer;transition:all .15s}
+.eje-pill.active{color:var(--ink)}
+.eje-pill[data-eje="milei"].active{border-color:var(--celeste);background:rgba(111,183,232,0.14)}
+.eje-pill[data-eje="bukele"].active{border-color:var(--cian);background:rgba(52,198,192,0.14)}
+.eje-panel{display:none;animation:fadeUp .4s ease both}
+.eje-panel.visible{display:block}
+
+/* CARD */
+.card{background:var(--card);border:1px solid rgba(247,245,239,0.09);border-radius:14px;padding:16px 18px;margin-bottom:12px;backdrop-filter:blur(8px)}
+.card-label{font-size:9px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:8px}
+.card h4{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:7px;line-height:1.3}
+.card p{font-size:12.5px;color:#cdd6df;line-height:1.65;margin-bottom:8px}
+.card p:last-child{margin-bottom:0}
+.card p strong{color:var(--ink);font-weight:600}
+.card .hl-c{color:var(--celeste);font-weight:600}
+.card .hl-k{color:var(--cian);font-weight:600}
+.card .hl-t{color:var(--tigre);font-weight:600}
+.card .hl-r{color:var(--rojo);font-weight:600}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.split{grid-template-columns:1fr}}
+.mini{border-radius:11px;padding:12px 13px;border:1px solid}
+.mini.win{background:rgba(82,178,120,0.07);border-color:rgba(82,178,120,0.28)}
+.mini.cost{background:rgba(216,73,42,0.07);border-color:rgba(216,73,42,0.28)}
+.mini .mt{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px}
+.mini.win .mt{color:#5DCAA5}
+.mini.cost .mt{color:#F0997B}
+.mini ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.mini li{font-size:11px;color:#dde4ea;line-height:1.5;padding-left:13px;position:relative}
+.mini.win li::before{content:'✓';position:absolute;left:0;color:#5DCAA5;font-weight:700}
+.mini.cost li::before{content:'✕';position:absolute;left:0;color:#F0997B;font-weight:700}
+
+/* SCALE VISUAL */
+.scale-wrap{background:var(--card);border:1px solid rgba(247,245,239,0.1);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.scale-row{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.scale-flag{font-size:24px;width:30px;text-align:center;flex-shrink:0}
+.scale-info{flex:1;min-width:0}
+.scale-name{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.scale-bar{height:9px;border-radius:5px;background:rgba(247,245,239,0.08);overflow:hidden}
+.scale-fill{height:100%;border-radius:5px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.scale-fill.sv{background:var(--cian)}
+.scale-fill.co{background:var(--tigre)}
+.scale-val{font-size:9.5px;color:var(--muted);margin-top:3px}
+.scale-note{font-size:11.5px;color:#dde4ea;line-height:1.6;border-top:1px solid rgba(247,245,239,0.1);padding-top:11px;margin-top:3px}
+.scale-note strong{color:var(--cian)}
+
+/* AUDIENCE TABS */
+.aud-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;justify-content:center}
+.aud-btn{font-size:11px;font-weight:600;padding:8px 13px;border-radius:30px;border:1px solid rgba(247,245,239,0.18);background:rgba(14,24,44,0.5);color:var(--muted);cursor:pointer;transition:all .15s;line-height:1.3}
+.aud-btn.active{color:var(--ink);border-color:rgba(212,168,67,0.55);background:rgba(212,168,67,0.13)}
+.aud-btn:hover:not(.active){color:var(--ink);border-color:rgba(247,245,239,0.32)}
+.aud-panel{display:none}
+.aud-panel.visible{display:block;animation:fadeUp .4s ease both}
+.aud-card{border-radius:15px;padding:18px 19px;border:1px solid rgba(232,115,31,0.28);background:rgba(232,115,31,0.05)}
+.aud-eyebrow{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--tigre);margin-bottom:6px}
+.aud-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.25}
+.aud-block{margin-bottom:13px}
+.aud-bl-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.aud-bl-text{font-size:12.5px;line-height:1.6}
+.l-herida{color:#F0997B} .t-herida{color:#e8d6cf}
+.l-reen{color:var(--gold)} .t-reen{color:#efe5cf}
+.l-preg{color:var(--cian)} .t-preg{color:#d2eeec}
+.aud-accion{background:rgba(212,168,67,0.12);border:1px solid rgba(212,168,67,0.4);border-radius:11px;padding:12px 14px;margin-top:13px}
+.aud-accion .ac-lbl{font-size:9px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.aud-accion .ac-txt{font-size:12.5px;color:var(--ink);font-weight:500;line-height:1.55}
+
+/* CLOSING CTA */
+.cierre{text-align:center;background:linear-gradient(160deg,rgba(212,168,67,0.1),rgba(52,198,192,0.06));border:1px solid rgba(212,168,67,0.3);border-radius:18px;padding:26px 22px;margin:2.4rem 0 1.4rem}
+.cierre .big-date{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,5.5vw,2.2rem);font-weight:900;color:var(--gold);line-height:1.05;margin-bottom:8px}
+.cierre p{font-size:13px;color:#dde4ea;line-height:1.65;max-width:500px;margin:0 auto 16px}
+.cierre p strong{color:var(--ink)}
+.share-btns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.share-btn{font-size:12px;font-weight:600;padding:11px 20px;border-radius:30px;text-decoration:none;cursor:pointer;border:none;transition:transform .12s,filter .12s;display:inline-flex;align-items:center;gap:7px}
+.share-btn:active{transform:scale(.96)}
+.share-btn.wa{background:#25D366;color:#06351c}
+.share-btn.cp{background:rgba(247,245,239,0.1);color:var(--ink);border:1px solid rgba(247,245,239,0.25)}
+.share-btn:hover{filter:brightness(1.08)}
+
+/* TRANSPARENCY */
+.transp{font-size:10.5px;color:var(--muted);line-height:1.6;border:1px solid rgba(247,245,239,0.1);border-radius:12px;padding:13px 15px;margin-bottom:1.4rem}
+.transp strong{color:rgba(247,245,239,0.78)}
+.transp a{color:var(--celeste);text-decoration:none}
+
+/* FOOTER */
+.footer{text-align:center;padding:14px 20px 28px}
+.footer p{font-size:10px;color:rgba(247,245,239,0.42);letter-spacing:.3px;line-height:1.6}
+.footer strong{color:rgba(247,245,239,0.62)}
+
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="marca">El ArtEZano De La Política</div>
+    <img src="https://i.imgur.com/twSFmew.png" alt="ALPHAS Consulting" class="logo-img" onerror="this.style.display='none'">
+    <div class="wa-pill">📱 <a href="https://wa.me/573193864348"><span class="wa-label">WhatsApp</span> 3193864348</a></div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="hero-eyebrow">Segunda vuelta · 21 de junio de 2026 · Insumo 3 de 3</span>
+    <h1>Abelardo no llega solo.<br>Llega con un <em>modelo importado.</em></h1>
+    <p class="hero-sub">No es un estilo. Es un manual. <strong>Milei en lo económico, Bukele en seguridad.</strong> Antes de decidir el 21 de junio, mira de dónde viene cada pieza — y qué costó allá donde ya la aplicaron.</p>
+  </div>
+
+  <!-- METRICS -->
+  <div class="metrics">
+    <div class="metric"><div class="num">43,7%</div><div class="lbl">1.ª vuelta · 31 may</div></div>
+    <div class="metric"><div class="num" id="dias">17</div><div class="lbl">días para decidir</div></div>
+    <div class="metric"><div class="num">2</div><div class="lbl">modelos importados</div></div>
+    <div class="metric"><div class="num">54×</div><div class="lbl">Colombia vs El Salvador</div></div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="narrativa">
+    <p>El 31 de mayo, más de 10 millones votaron por el cambio que prometió Abelardo. La pregunta no es si quieres cambio — <strong>todos lo queremos.</strong> La pregunta es de dónde viene el modelo que copió, y qué pasó en los países donde ya se aplicó. Eso es lo que aquí puedes comprobar.</p>
+  </div>
+
+  <!-- HÍBRIDO -->
+  <div class="sec-head">
+    <div class="sec-kicker">La radiografía</div>
+    <div class="sec-title">El híbrido: <span class="c">dos espejos</span>, un candidato</div>
+  </div>
+  <div class="hibrido">
+    <div class="espejo milei">
+      <div class="espejo-tag">Espejo 1 · Economía</div>
+      <div class="espejo-icon">🦁</div>
+      <h3>Modelo Milei</h3>
+      <div class="area">Argentina · "El León"</div>
+      <ul>
+        <li>Reducir el Estado en un <b>40%</b></li>
+        <li>Eliminar la "selva regulatoria" y la "nómina politiquera"</li>
+        <li>Crecer al <b>7%</b> "como Corea y Singapur"</li>
+        <li>Ahorro prometido: ~$31,8 billones/año</li>
+      </ul>
+    </div>
+    <div class="espejo bukele">
+      <div class="espejo-tag">Espejo 2 · Seguridad</div>
+      <div class="espejo-icon">🛡️</div>
+      <h3>Modelo Bukele</h3>
+      <div class="area">El Salvador · El CECOT</div>
+      <ul>
+        <li><b>10 megacárceles</b> inspiradas en el CECOT</li>
+        <li>Eliminar el INPEC ("un cáncer")</li>
+        <li>Prisiones privadas, vigilancia de reservistas</li>
+        <li>"Bandido que no se someta… será dado de baja"</li>
+      </ul>
+    </div>
+  </div>
+  <div class="fusion">
+    <div class="fusion-arrow">↓ &nbsp; ↓</div>
+    <div class="fusion-box">
+      <div class="ico">🐯</div>
+      <div class="name">Abelardo "el Tigre"</div>
+      <div class="desc">El ensamblaje colombiano · derecha 2026</div>
+    </div>
+  </div>
+
+  <!-- ESPEJOS DETALLE -->
+  <div class="sec-head">
+    <div class="sec-kicker">Qué costó allá donde ya pasó</div>
+    <div class="sec-title">Abre cada <span class="c">espejo</span></div>
+  </div>
+  <div class="eje-nav">
+    <button class="eje-pill active" data-eje="milei" onclick="showEje('milei')">🦁 El espejo Milei</button>
+    <button class="eje-pill" data-eje="bukele" onclick="showEje('bukele')">🛡️ El espejo Bukele</button>
+  </div>
+
+  <!-- PANEL MILEI -->
+  <div class="eje-panel visible" id="eje-milei">
+    <div class="card">
+      <div class="card-label" style="color:var(--celeste)">Copiado al carbón</div>
+      <h4>"Estado pequeño y austero" — la motosierra, en versión colombiana</h4>
+      <p>El propio Álvaro Uribe, al respaldarlo, pidió votar por él en defensa <span class="hl-c">"del Estado pequeño y austero"</span>. El espejo argentino es explícito: Abelardo plantea recortar el Estado <strong>40%</strong> y desatar el crecimiento. Es, casi palabra por palabra, el discurso de Javier Milei en 2023.</p>
+    </div>
+    <div class="split">
+      <div class="mini win">
+        <div class="mt">Lo que sus defensores celebran</div>
+        <ul>
+          <li>Inflación anual de ~200% a ~33%</li>
+          <li>Pobreza oficial: de 44,8% a ~27,5%</li>
+          <li>PIB creció ~4,4% en 2025</li>
+          <li>Superávit fiscal y regreso a los mercados</li>
+        </ul>
+      </div>
+      <div class="mini cost">
+        <div class="mt">Lo que no aparece en el spot</div>
+        <ul>
+          <li>El ajuste se logró licuando jubilaciones, salud, discapacidad y universidades</li>
+          <li>~28 empresas cerradas por día desde dic-2023</li>
+          <li>Recesión y desempleo al alza en 2025</li>
+          <li>Aprobación caída (~28%) y derrota electoral en Buenos Aires</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label" style="color:var(--rojo)">El traslado a Colombia</div>
+      <p><strong>Argentina venía de una hiperinflación.</strong> Colombia no. Aplicar una motosierra del 40% sobre un Estado que ya tiene baja inflación no "ordena el caos": <span class="hl-r">recorta lo que sí funciona</span> — el subsidio del adulto mayor, el hospital del pueblo, la universidad pública. El mismo Milei admitió que tener "30% de pobres es dolorosísimo". La pregunta es quién paga el experimento.</p>
+    </div>
+  </div>
+
+  <!-- PANEL BUKELE -->
+  <div class="eje-panel" id="eje-bukele">
+    <div class="scale-wrap">
+      <div class="card-label" style="color:var(--cian)">Problema 1 · La escala</div>
+      <div class="scale-row">
+        <div class="scale-flag">🇸🇻</div>
+        <div class="scale-info">
+          <div class="scale-name">El Salvador — 6,3 millones · 21.000 km²</div>
+          <div class="scale-bar"><div class="scale-fill sv" id="bar-sv" style="width:0%"></div></div>
+          <div class="scale-val">Cabe entero, varias veces, dentro de Antioquia.</div>
+        </div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-flag">🇨🇴</div>
+        <div class="scale-info">
+          <div class="scale-name">Colombia — 52 millones · 1.141.000 km²</div>
+          <div class="scale-bar"><div class="scale-fill co" id="bar-co" style="width:0%"></div></div>
+          <div class="scale-val">54 veces más territorio · 8 veces más gente.</div>
+        </div>
+      </div>
+      <div class="scale-note">Bukele controló un país del tamaño de un departamento. <strong>Lo que funciona con 6 millones en un territorio pequeño no se traslada a 52 millones en una geografía 54 veces mayor</strong> — sin militarizar la vida, sin suspender derechos y sin llenar de megacárceles un país que ya no sabe dónde poner las que tiene.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label" style="color:var(--cian)">Problema 2 · La biografía no coincide</div>
+      <h4>Bukele no fue un outsider. Fue un operador muy hábil para venderse.</h4>
+      <p>Le venden a Colombia un "self-made man" anticorrupción. La investigación periodística (El Faro, Revista Factum, CONNECTAS, La Prensa Gráfica) cuenta otra historia <span class="hl-k">antes</span> de la presidencia:</p>
+      <p>• <strong>Empresario heredero:</strong> a los 18 dirigía la agencia publicitaria de su padre, que durante 12 años fue la agencia exclusiva del FMLN — el partido del que luego se desmarcó como "anticorrupción".<br>
+      • <strong>Alcalde de Nuevo Cuscatlán</strong> (menos de 10.000 habitantes) y luego de San Salvador. No de "dos ciudades grandes": una era un municipio diminuto.<br>
+      • <strong>Condenado por nepotismo</strong> en 2016 por el Tribunal de Ética por nombrar a su hermano; años después, ya presidente, magistrados afines lo absolvieron.<br>
+      • <strong>Contratos cuestionados</strong> a amigos y prestamistas, deuda municipal que creció 320%, y contactos con pandillas documentados por la prensa — que él negó.</p>
+      <p>Esa es la trayectoria real. <span class="hl-t">No tiene nada que ver con la de Abelardo</span> — pero el envoltorio de marketing es el mismo: imagen joven, obra visible, enemigo sin rostro.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-label" style="color:var(--rojo)">Problema 3 · El precio del "éxito"</div>
+      <p>Sí: Bukele tiene una aprobación real <strong>entre 85% y 94%</strong> (CID Gallup / LPG, 2026). La seguridad mejoró. Eso es cierto y hay que reconocerlo. Pero el precio también es real: <span class="hl-r">más del 2% de la población adulta tras las rejas</span>, derechos constitucionales suspendidos bajo un régimen de excepción permanente, reelección habilitada por magistrados afines, y una prensa hostigada. Hasta él se llamó "el dictador más cool del mundo".</p>
+      <p>La pregunta para Colombia: <strong>¿estás dispuesto a entregar libertades que costaron décadas conquistar</strong> a cambio de la promesa de una tranquilidad — en un país 8 veces más grande, donde el modelo nunca se ha probado?</p>
+    </div>
+  </div>
+
+  <!-- AUDIENCIAS -->
+  <div class="sec-head">
+    <div class="sec-kicker">Esto va para ti</div>
+    <div class="sec-title">¿Dónde estabas el <span class="c">31 de mayo</span>?</div>
+  </div>
+  <div class="aud-tabs" id="audTabs"></div>
+  <div id="audPanels"></div>
+
+  <!-- CIERRE -->
+  <div class="cierre">
+    <div class="big-date">21 de junio</div>
+    <p>No se trata de izquierda o derecha. Se trata de si Colombia será un <strong>laboratorio</strong> de modelos importados — o si decide su propio camino. <strong>Tu voto vale exactamente igual que el de los 10 millones del 31 de mayo.</strong> Y todavía estás a tiempo.</p>
+    <div class="share-btns">
+      <a class="share-btn wa" id="waShare" href="#">💬 Compartir por WhatsApp</a>
+      <button class="share-btn cp" id="copyBtn">🔗 Copiar enlace</button>
+    </div>
+  </div>
+
+  <!-- TRANSPARENCIA -->
+  <div class="transp">
+    <strong>Transparencia.</strong> Este es un material de análisis y opinión política, no una pieza oficial de campaña. Las cifras provienen de fuentes citadas y verificables: Registraduría Nacional, propuestas públicas del propio candidato (entrevistas y plan de gobierno), INDEC y ODSA-UCA (Argentina), CID Gallup y LPG Datos (El Salvador), e investigaciones periodísticas de El Faro, Revista Factum, CONNECTAS y La Prensa Gráfica. No te pedimos que creas — te pedimos que <strong>compruebes</strong>.
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>© 2026 Esteban Zambrano · <strong>El ArtEZano De La Política</strong> · ALPHAS Consulting<br>Licenciado bajo <strong>CC BY-ND 4.0</strong> · No se permite modificar ni eliminar este aviso ni el logotipo original.</p>
+  </div>
+
+</div>
+
+<script>
+/* ---- Countdown a la segunda vuelta ---- */
+(function(){
+  const target = new Date(2026,5,21); // 21 junio 2026
+  const today = new Date();
+  const diff = Math.max(0, Math.ceil((target - today)/(1000*60*60*24)));
+  const el = document.getElementById('dias');
+  if(el) el.textContent = diff;
+})();
+
+/* ---- Espejos ---- */
+function showEje(id){
+  document.querySelectorAll('.eje-pill').forEach(p=>p.classList.toggle('active',p.dataset.eje===id));
+  document.querySelectorAll('.eje-panel').forEach(p=>p.classList.remove('visible'));
+  document.getElementById('eje-'+id).classList.add('visible');
+  if(id==='bukele') animateScale();
+}
+function animateScale(){
+  setTimeout(()=>{
+    const sv=document.getElementById('bar-sv'), co=document.getElementById('bar-co');
+    if(sv) sv.style.width='2%';
+    if(co) co.style.width='100%';
+  },60);
+}
+
+/* ---- Audiencias ---- */
+const AUD = [
+  {id:'arrep', label:'😕 Voté por Abelardo',
+   eyebrow:'Para los arrepentidos — o los que dudan',
+   titulo:'Votaste por el cambio. No por importar un experimento.',
+   herida:'Votaste contra la corrupción, la inseguridad y los "de siempre". Es legítimo y nadie te lo reprocha. Pero quizás votaste por una promesa — no por un manual argentino-salvadoreño que recorta el Estado 40% y llena el país de megacárceles.',
+   reen:'Cambiar de opinión con información nueva no es traicionar tu voto: es honrarlo. El 31 de mayo votaste por una idea. El 21 de junio decides sabiendo de dónde viene esa idea y qué costó en Argentina y El Salvador.',
+   preg:'Si te hubieran mostrado el día del voto qué pasó con las jubilaciones en Argentina y con los derechos en El Salvador, ¿habrías votado exactamente igual?',
+   accion:'No tienes que anunciarlo a nadie. Solo tienes que volver a votar el 21 de junio — esta vez con todas las cartas sobre la mesa.'},
+
+  {id:'absten', label:'🚪 No voté',
+   eyebrow:'Para quien se quedó en casa',
+   titulo:'El 31 de mayo otros decidieron por ti. El 21 todavía puedes decidir tú.',
+   herida:'No votaste porque "todos son iguales", porque no te representaba nadie, o porque sentías que tu voto no cambia nada. Es entendible: la política te ha decepcionado muchas veces.',
+   reen:'Pero esta vez la diferencia fue de menos de 700.000 votos en un país de 52 millones. La abstención no es neutral: es un voto en blanco que termina contando para el que ya va ganando. En segunda vuelta, tu voto pesa el doble.',
+   preg:'Si el resultado se decide por un margen más pequeño que el número de personas que no votaron en tu ciudad, ¿de verdad tu voto no cambia nada?',
+   accion:'Inscríbete o confirma tu puesto de votación hoy, y reserva el 21 de junio. Esta vez, no dejes que otros escriban el final.'},
+
+  {id:'perdio', label:'💔 Mi candidato perdió',
+   eyebrow:'Para Paloma, Oviedo y los demás',
+   titulo:'Tu candidato no llegó. Tus razones sí siguen vivas.',
+   herida:'Votaste por una propuesta de centro, de gestión técnica, de instituciones serias. Te quedaste sin tu opción y sientes que ninguno de los dos finalistas te representa del todo.',
+   reen:'Tu voto no era por la motosierra ni por el CECOT — era por seriedad, datos y respeto a las reglas. La pregunta de segunda vuelta no es "¿quién me gusta más?", sino "¿cuál de los dos caminos respeta mejor las instituciones que tú defendías?".',
+   preg:'De los dos modelos que quedan, ¿cuál se parece más a lo que tu candidato proponía: el que reduce el Estado al estilo de un experimento, o el que mantiene el marco institucional?',
+   accion:'No regales tu criterio a la abstención. Lleva tus razones a la urna el 21 de junio — y a tres personas que también se quedaron sin candidato.'},
+
+  {id:'blanco', label:'⬜ Blanco / nulo',
+   eyebrow:'Para el voto en blanco, nulo o no marcado',
+   titulo:'Quisiste decir "ninguno me convence". El 21 ya no hay empate.',
+   herida:'Marcaste en blanco, anulaste o no marcaste porque ningún candidato te llenaba. Era tu forma honesta de decir: "no me representan". Y tenías derecho.',
+   reen:'Pero en segunda vuelta el tablero cambió: ya no son 13 opciones, son dos caminos. El voto en blanco ya no "manda un mensaje" — simplemente deja que el resultado lo definan otros. Abstenerte de elegir entre dos también es una elección, solo que la toma alguien más por ti.',
+   preg:'Si solo quedan dos caminos y uno de ellos importa un modelo que recorta derechos, ¿"ninguno" sigue siendo una respuesta — o es dejar que el otro decida?',
+   accion:'El 21 de junio conviértete de espectador en árbitro. Tu voto consciente vale más que mil quejas en redes.'}
+];
+
+const tabs=document.getElementById('audTabs');
+const panels=document.getElementById('audPanels');
+AUD.forEach((a,i)=>{
+  const btn=document.createElement('button');
+  btn.className='aud-btn'+(i===0?' active':'');
+  btn.textContent=a.label;
+  btn.onclick=()=>{
+    document.querySelectorAll('.aud-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.aud-panel').forEach(p=>p.classList.remove('visible'));
+    btn.classList.add('active');
+    document.getElementById('ap-'+a.id).classList.add('visible');
+    document.getElementById('ap-'+a.id).scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  tabs.appendChild(btn);
+
+  const panel=document.createElement('div');
+  panel.className='aud-panel'+(i===0?' visible':'');
+  panel.id='ap-'+a.id;
+  panel.innerHTML=`
+    <div class="aud-card">
+      <div class="aud-eyebrow">${a.eyebrow}</div>
+      <div class="aud-title">${a.titulo}</div>
+      <div class="aud-block">
+        <div class="aud-bl-label l-herida">Lo que sientes</div>
+        <div class="aud-bl-text t-herida">${a.herida}</div>
+      </div>
+      <div class="aud-block">
+        <div class="aud-bl-label l-reen">Otra forma de verlo</div>
+        <div class="aud-bl-text t-reen">${a.reen}</div>
+      </div>
+      <div class="aud-block">
+        <div class="aud-bl-label l-preg">Una pregunta para ti</div>
+        <div class="aud-bl-text t-preg">${a.preg}</div>
+      </div>
+      <div class="aud-accion">
+        <div class="ac-lbl">Tu siguiente paso</div>
+        <div class="ac-txt">${a.accion}</div>
+      </div>
+    </div>`;
+  panels.appendChild(panel);
+});
+
+/* ---- Compartir ---- */
+const shareText = "Antes de votar el 21 de junio: Abelardo no llega solo, llega con un modelo importado — Milei en economía, Bukele en seguridad. Mira qué costó allá donde ya se aplicó:";
+const url = location.href;
+document.getElementById('waShare').href = "https://wa.me/?text="+encodeURIComponent(shareText+" "+url);
+document.getElementById('copyBtn').onclick=function(){
+  const t=shareText+" "+url;
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>{this.textContent="✓ ¡Copiado!";setTimeout(()=>this.textContent="🔗 Copiar enlace",1800);});}
+};
+</script>
+</body>
+</html>
